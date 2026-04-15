@@ -1,0 +1,27 @@
+1. ¿Qué ventajas hay en generar vistas normales?
+	.-Cada vez que consultas una vista normal
+    obtienes los datos más recientes de las tablas origen 
+    porque la consulta se ejecuta en ese momento.
+    .-Como no almacenan datos, no consumen espacio en disco
+    .-Permiten ocultar la complejidad de las tablas reales 
+    y restringir el acceso directo a ciertos datos
+    .-Puedes encapsular JOINs complejos y agregaciones en una vista,
+     haciendo que los usuarios finales hagan consultas más simples
+
+2. ¿Qué ventajas hay en generar vistas materializadas?
+    .-Las consultas son mucho más rápidas porque 
+    acceden directamente a los datos precalculados, sin re-ejecutar JOINs y agregaciones complejas
+    .-A diferencia de las vistas normales, 
+    puedes crear índices en columnas de vistas materializadas 
+    para optimizar aún más las búsquedas
+
+3. ¿Las vistas materializadas solo existen en PostgreSQL?
+    .-No, no son exclusivas de PostgreSQL. Varios motores de bases de datos las implementan, aunque con distintos nombres:
+    Oracle, PostgreSQL, SQL Server, IBM DB2, Sybase, MySQL
+
+4. ¿En qué casos usarías vistas materializadas?
+    .-No necesitas datos del segundo actual; actualizar cada noche o cada hora es suficiente.
+    .-SUM(ventas), COUNT(órdenes), 
+    AVG(precio) sobre miles de registros son mucho más rápidos precalculados.
+    .-Si tienes consultas que unen 5+ tablas con agregaciones, materializar el resultado evita repetir el trabajo.
+    
